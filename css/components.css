@@ -1,0 +1,474 @@
+/* ==========================================================================
+   MedShield AI — Reusable UI Components (Cards, Tables, Badges, OTP, Dropzone)
+   ========================================================================== */
+
+/* Cards */
+.ui-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.ui-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.ui-card-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ui-card-title {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.ui-card-body {
+  padding: 20px;
+}
+
+/* KPI Summary Cards */
+.kpi-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.kpi-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.kpi-value {
+  font-family: var(--font-heading);
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.15;
+}
+
+.kpi-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.kpi-desc {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Icon Color Helpers */
+.tone-primary { background: rgba(20, 45, 78, 0.1); color: var(--color-primary); }
+[data-theme="dark"] .tone-primary { background: rgba(56, 189, 248, 0.16); color: #7DD3FC; }
+.tone-secondary { background: var(--color-secondary-soft); color: var(--color-secondary); }
+.tone-success { background: var(--color-success-soft); color: var(--color-success); }
+.tone-warning { background: var(--color-warning-soft); color: var(--color-warning); }
+.tone-danger { background: var(--color-danger-soft); color: var(--color-danger); }
+.tone-info { background: var(--color-info-soft); color: var(--color-info); }
+
+/* Status & Risk Pills */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.pill-normal, .pill-success, .pill-low, .pill-resolved, .pill-active {
+  background-color: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.pill-warning, .pill-medium, .pill-acknowledged, .pill-moderate {
+  background-color: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+.pill-critical, .pill-danger, .pill-high, .pill-open, .pill-suspicious {
+  background-color: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.pill-info, .pill-neutral, .pill-inactive {
+  background-color: var(--color-info-soft);
+  color: var(--color-info);
+}
+
+/* Buttons */
+.btn-primary-navy {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #FFFFFF;
+}
+
+.btn-primary-navy:hover {
+  background-color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+  color: #FFFFFF;
+}
+
+.btn-medical {
+  background-color: var(--color-secondary);
+  border-color: var(--color-secondary);
+  color: #FFFFFF;
+}
+
+.btn-medical:hover {
+  background-color: var(--color-secondary-hover);
+  border-color: var(--color-secondary-hover);
+  color: #FFFFFF;
+}
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-body);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  position: relative;
+}
+
+.icon-btn:hover {
+  background: var(--bg-surface-alt);
+  color: var(--color-secondary);
+}
+
+/* Avatar */
+.avatar-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #142D4E, #2878C7);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Tables */
+.table-clean {
+  margin-bottom: 0;
+  font-size: 0.875rem;
+}
+
+.table-clean thead th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+  color: var(--text-muted);
+  background-color: var(--bg-surface-alt);
+  border-bottom: 1px solid var(--border-color);
+  padding: 12px 14px;
+  white-space: nowrap;
+}
+
+.table-clean tbody td {
+  padding: 12px 14px;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.table-clean th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.table-clean th.sortable:hover {
+  color: var(--color-secondary);
+}
+
+/* Chart Containers */
+.chart-box {
+  position: relative;
+  height: 270px;
+  width: 100%;
+}
+
+.chart-box-sm {
+  position: relative;
+  height: 220px;
+  width: 100%;
+}
+
+/* OTP Digit Inputs */
+.otp-group {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.otp-input {
+  width: 48px;
+  height: 54px;
+  text-align: center;
+  font-size: 1.35rem;
+  font-weight: 700;
+  font-family: var(--font-heading);
+  border-radius: 12px;
+  border: 2px solid var(--border-color);
+  background: var(--bg-surface-alt);
+  color: var(--text-primary);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.otp-input:focus {
+  outline: none;
+  border-color: var(--color-secondary);
+  box-shadow: 0 0 0 3px var(--color-secondary-soft);
+}
+
+@media (max-width: 420px) {
+  .otp-input {
+    width: 40px;
+    height: 46px;
+    font-size: 1.15rem;
+  }
+}
+
+/* CSV Drag-and-Drop Area */
+.upload-dropzone {
+  border: 2px dashed var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-alt);
+  padding: 28px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.upload-dropzone:hover,
+.upload-dropzone.drag-over {
+  border-color: var(--color-secondary);
+  background: var(--color-secondary-soft);
+}
+
+/* Timeline (Patient Monitoring History) */
+.timeline-list {
+  position: relative;
+  padding-left: 24px;
+  list-style: none;
+  margin: 0;
+}
+
+.timeline-list::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: var(--border-color);
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 18px;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -21px;
+  top: 4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-secondary);
+  border: 2px solid var(--bg-surface);
+  box-shadow: 0 0 0 2px var(--color-secondary-soft);
+}
+
+/* Confusion Matrix Grid */
+.confusion-matrix {
+  display: grid;
+  grid-template-columns: auto 1fr 1fr;
+  gap: 10px;
+  align-items: center;
+}
+
+.cm-cell {
+  border-radius: var(--radius-sm);
+  padding: 16px 12px;
+  text-align: center;
+  border: 1px solid var(--border-color);
+}
+
+/* Notification Dropdown */
+.notif-dropdown {
+  width: 340px;
+  max-width: 92vw;
+}
+
+.notif-item {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.notif-item:hover {
+  background: var(--bg-surface-alt);
+}
+
+.notif-item.unread {
+  background: var(--color-secondary-soft);
+}
+
+/* Disclaimer / Notice Banner */
+.prototype-banner {
+  background: var(--color-info-soft);
+  border: 1px solid rgba(2, 132, 199, 0.25);
+  color: var(--text-primary);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 0.84rem;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-muted);
+}
+
+.empty-state i {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+  opacity: 0.55;
+}
+
+/* Multi-Layer Auth Stepper & Strength Meter */
+.auth-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-color);
+}
+
+.auth-step {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.auth-step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  background: var(--border-color);
+  color: var(--text-primary);
+}
+
+.auth-step.active {
+  color: var(--color-secondary);
+}
+
+.auth-step.active .auth-step-num {
+  background: var(--color-secondary);
+  color: #FFFFFF;
+}
+
+.auth-step.completed {
+  color: var(--color-success);
+}
+
+.auth-step.completed .auth-step-num {
+  background: var(--color-success);
+  color: #FFFFFF;
+}
+
+.auth-step-divider {
+  flex: 1;
+  height: 2px;
+  background: var(--border-color);
+}
+
+.strength-meter {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border-color);
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.strength-meter-fill {
+  height: 100%;
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.verification-check-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-alt);
+  font-size: 0.82rem;
+}
+

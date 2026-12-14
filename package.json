@@ -1,0 +1,26 @@
+{
+  "name": "medshield-ai",
+  "version": "2.0.0",
+  "private": true,
+  "description": "MedShield AI healthcare quality and cybersecurity monitoring application",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests\\restricted_auth.test.js",
+    "db:backup": "node scripts\\create-backup.js",
+    "db:migrate-phi": "node scripts\\migrate-phi.js",
+    "db:restore": "node scripts\\restore-backup.js"
+  },
+  "dependencies": {
+    "@simplewebauthn/server": "^14.1.0",
+    "argon2": "^0.45.2",
+    "exceljs": "^4.4.0",
+    "nodemailer": "^10.6.2",
+    "pdfjs-dist": "^6.5.438"
+  },
+  "overrides": {
+    "uuid": "^11.1.1"
+  }
+}

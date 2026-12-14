@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+backend/.env
+node_modules/
+data/
+*.db
+*.sqlite3
+__pycache__/
+*.pyc
+backend/private_uploads/
+backend/staticfiles/

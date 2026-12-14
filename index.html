@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedShield AI — Healthcare Quality &amp; Cybersecurity Monitoring</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Font Awesome 6 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+
+  <!-- Application Stylesheets -->
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <!-- Auth Viewport (Login, OTP Verification, Forgot Password) -->
+  <div id="auth-root" class="d-none"></div>
+
+  <!-- Main Authenticated Application Shell -->
+  <div id="app-root" class="app-shell d-none">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside id="app-sidebar" class="app-sidebar" aria-label="Primary Navigation"></aside>
+
+    <!-- Main Content Column -->
+    <div class="app-main">
+      <!-- Top Navigation Bar -->
+      <header id="app-topbar" class="app-topbar"></header>
+
+      <!-- Active Page Content -->
+      <main id="page-content" class="app-content" tabindex="-1"></main>
+
+      <!-- Subtle Footer -->
+      <footer class="app-footer">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <span>
+            <strong>AI-Based Model for Maintaining Good Healthcare Quality Against Cybersecurity Risks</strong>
+            <span class="ms-2 badge bg-primary-subtle text-primary-emphasis border border-primary-subtle">SQLite Records</span>
+          </span>
+          <span class="text-muted small">Patient readings, alerts, security events, and reports are loaded from the database.</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Global Modal Container -->
+  <div id="modal-container"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1090;"></div>
+
+  <!-- Vendor Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <!-- Config & Data -->
+  <script src="js/config/clinicalThresholds.js"></script>
+  <script src="js/config/appConfig.js"></script>
+
+  <!-- Services & Logic -->
+  <script src="js/services/storageService.js"></script>
+  <script src="js/services/apiClient.js"></script>
+  <script src="js/services/emailService.js"></script>
+  <script src="js/services/healthEngine.js"></script>
+  <script src="js/services/securityEngine.js"></script>
+  <script src="js/services/dataStore.js"></script>
+  <script src="js/services/authService.js"></script>
+
+  <!-- Reusable UI Components -->
+  <script src="js/components/ui.js"></script>
+  <script src="js/components/charts.js"></script>
+  <script src="js/components/shell.js"></script>
+
+  <!-- Page Modules -->
+  <script src="js/pages/authPages.js"></script>
+  <script src="js/pages/dashboardPage.js"></script>
+  <script src="js/pages/healthAnalysisPage.js"></script>
+  <script src="js/pages/patientsPage.js"></script>
+  <script src="js/pages/staffPortalPage.js"></script>
+  <script src="js/pages/securityAnalysisPage.js"></script>
+  <script src="js/pages/securityMonitoringPage.js"></script>
+  <script src="js/pages/securityLogsPage.js"></script>
+  <script src="js/pages/alertsPage.js"></script>
+  <script src="js/pages/reportsPage.js"></script>
+  <script src="js/pages/usersPage.js"></script>
+  <script src="js/pages/settingsPage.js"></script>
+
+  <!-- App Bootstrapper & Router -->
+  <script src="js/app.js"></script>
+</body>
+</html>
